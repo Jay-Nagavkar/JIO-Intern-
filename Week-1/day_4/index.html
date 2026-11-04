@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact form and inquiry submission page with native HTML5 form validation.">
+  <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+  <title>Contact &amp; Project Inquiry | Jay Nagavkar</title>
+</head>
+<body>
+
+  <header>
+    <h1>Contact &amp; Work Inquiry</h1>
+    <nav aria-label="Page Navigation">
+      <ul>
+        <li><a href="index.html">Back to Portfolio</a></li>
+      </ul>
+    </nav>
+    <p>Please complete the form below. All fields marked with an asterisk (<strong>*</strong>) are required.</p>
+  </header>
+
+  <main>
+    <form action="#" method="post">
+
+      <!-- Fieldset 1: Personal & Contact Information -->
+      <fieldset>
+        <legend>Personal Information</legend>
+
+        <p>
+          <label for="full-name">Full Name *:</label><br>
+          <input 
+            type="text" 
+            id="full-name" 
+            name="fullName" 
+            required 
+            minlength="3" 
+            maxlength="60" 
+            placeholder="e.g., Jay Nagavkar">
+        </p>
+
+        <p>
+          <label for="email-address">Email Address *:</label><br>
+          <input 
+            type="email" 
+            id="email-address" 
+            name="email" 
+            required 
+            placeholder="e.g., name@domain.com">
+        </p>
+
+        <p>
+          <label for="phone-number">Phone Number (10 digits) *:</label><br>
+          <input 
+            type="tel" 
+            id="phone-number" 
+            name="phoneNumber" 
+            required
+            pattern="[0-9]{10}" 
+            title="Please provide a valid 10-digit mobile number." 
+            placeholder="9876543210">
+        </p>
+
+        <p>
+          <label for="portfolio-url">Website / Portfolio URL:</label><br>
+          <input 
+            type="url" 
+            id="portfolio-url" 
+            name="portfolioUrl" 
+            placeholder="https://example.com">
+        </p>
+      </fieldset>
+
+      <!-- Fieldset 2: Inquiry & Project Scope -->
+      <fieldset>
+        <legend>Inquiry Details</legend>
+
+        <p>
+          <label for="inquiry-type">Inquiry Type *:</label><br>
+          <select id="inquiry-type" name="inquiryType" required>
+            <option value="">-- Please select an option --</option>
+            <option value="recruitment">Job / Internship Opportunity</option>
+            <option value="project">Project Collaboration</option>
+            <option value="freelance">Freelance Web Development</option>
+            <option value="other">General Question</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="estimated-budget">Estimated Budget in INR (Optional, 5,000 - 500,000):</label><br>
+          <input 
+            type="number" 
+            id="estimated-budget" 
+            name="estimatedBudget" 
+            min="5000" 
+            max="500000" 
+            step="1000" 
+            placeholder="50000">
+        </p>
+
+        <p>
+          <label for="target-date">Target Completion Date:</label><br>
+          <input 
+            type="date" 
+            id="target-date" 
+            name="targetDate">
+        </p>
+
+        <p>
+          <label for="message-body">Detailed Message * (at least 15 characters):</label><br>
+          <textarea 
+            id="message-body" 
+            name="messageBody" 
+            rows="6" 
+            cols="40" 
+            required 
+            minlength="15" 
+            maxlength="1000" 
+            placeholder="Provide relevant details regarding your requirement..."></textarea>
+        </p>
+      </fieldset>
+
+      <!-- Fieldset 3: Consent & Checkboxes -->
+      <fieldset>
+        <legend>Communication Preferences</legend>
+
+        <p>Preferred Contact Channel:</p>
+        <p>
+          <input type="radio" id="channel-email" name="preferredChannel" value="email" checked>
+          <label for="channel-email">Email</label>
+
+          <input type="radio" id="channel-phone" name="preferredChannel" value="phone">
+          <label for="channel-phone">Phone / WhatsApp</label>
+        </p>
+
+        <p>
+          <input type="checkbox" id="terms-consent" name="termsConsent" required>
+          <label for="terms-consent">I confirm the submitted details are accurate. *</label>
+        </p>
+      </fieldset>
+
+      <!-- Form Actions -->
+      <p>
+        <button type="submit">Submit Inquiry</button>
+        <button type="reset">Reset Form</button>
+      </p>
+
+    </form>
+  </main>
+
+  <footer>
+    <p><small>&copy; 2026 Jay Nagavkar. Week 1 Day 4 Native Forms Module.</small></p>
+  </footer>
+
+</body>
+</html>
