@@ -1,0 +1,311 @@
+/* h1 {
+  color: red;
+  font-size: 2.5em;
+}
+
+p {
+  color: aqua;
+  padding: 5px;
+  background: midnightblue;
+} */
+/* h1 {
+  color: red;
+}
+.special {
+  color: orange;
+  font-weight: bold;
+}
+.outer {
+  border: 5px solid black;
+}
+
+.box {
+  padding: 10px;
+  width: calc(90% - 30px);
+  background-color: rebeccapurple;
+  color: white;
+}
+.box {
+  margin: 30px;
+  width: 100px;
+  height: 100px;
+  background-color: rebeccapurple;
+  transform: rotate(0.8turn);
+}
+body {
+  background-color: pink;
+}
+
+@media (width >= 30em) {
+  body {
+    background-color: blue;
+  }
+} */
+/* html {
+  background-color: white;
+}
+
+body {
+  font: 1.2em / 1.5 system-ui;
+  padding: 20px;
+  width: 500px;
+  background-color: #efefef;
+  margin: 0 auto;
+}
+
+h1 {
+  color: darkslategray;
+  border-bottom: 10px dotted purple;
+  font-size: 2rem;
+}
+
+h2 {
+  font-style: italic;
+  font-size: 1.5rem;
+}
+
+.job-title {
+  color: darkslategray;
+  font-weight: bold;
+}
+
+ul {
+  background-color: white;
+  border: 5px solid purple;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+a {
+  color: green;
+}
+
+a:hover,
+a:focus {
+  color: darkgreen;
+  text-decoration: none;
+} */
+ /* body {
+  font-family: sans-serif;
+}
+
+span {
+  background-color: yellow;
+}
+
+strong {
+  color: rebeccapurple;
+}
+
+em {
+  color: rebeccapurple;
+} */
+ /* body {
+  font-family: sans-serif;
+}
+
+.highlight {
+  background-color: yellow;
+} */
+
+/* body {
+  font-family: sans-serif;
+  margin: 0;
+} */
+/* header {
+  background: purple;
+  height: 100px;
+}
+h1 {
+  text-align: center;
+  color: white;
+  line-height: 100px;
+  margin: 0;
+}
+section {
+  zoom: 0.8;
+}
+article {
+  padding: 10px;
+  margin: 10px;
+  background: aqua;
+} */
+/* section {
+  display: flex;
+} */
+/* section {
+  flex-wrap: wrap;
+}
+article {
+  flex: 1;
+}
+article {
+  flex: 1 100px;
+}
+
+article:nth-of-type(3) {
+  flex: 2 100px;
+} */
+ /* body {
+  font-family: sans-serif;
+  width: 90%;
+  max-width: 960px;
+  margin: 10px auto;
+}
+div {
+  height: 100px;
+  border: 1px solid black;
+}
+button {
+  font-size: 18px;
+  line-height: 1.5;
+  width: 15%;
+} */
+/* Add your flexbox CSS below here */
+/* div {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+button:first-child {
+  align-self: flex-end;
+}
+section {
+  display: flex;
+}
+article {
+  flex: 1 100px;
+}
+
+article:nth-of-type(3) {
+  flex: 3 100px;
+  display: flex;
+  flex-flow: column;
+}
+article:nth-of-type(3) div:first-child {
+  flex: 1 100px;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-around;
+}
+button {
+  flex: 1 auto;
+  margin: 5px;
+  font-size: 18px;
+  line-height: 1.5;
+} */
+
+/* body {
+  font-family: sans-serif;
+}
+.container > div {
+  border-radius: 5px;
+  
+  padding: 10px;
+  background-color: rgb(207 232 220);
+  border: 2px solid rgb(79 185 227);
+} */
+
+/* .container {
+  display: grid;
+  grid-template-columns: 200px 200px 200px;
+} */
+/* .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+} */
+ /* .container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 100px;
+  gap: 20px;
+} */
+ /* .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-auto-rows: minmax(50px, auto);
+  gap: 20px; */
+/* } */
+
+/* .container {
+  font-family: sans-serif;
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 20px;
+}
+header,
+footer {
+  border-radius: 5px;
+  padding: 10px;
+  background-color: rebeccapurple;
+  color: whitesmoke;
+  text-align: center;
+}
+aside {
+  border-right: 1px solid rebeccapurple;
+} */
+/* .container {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 20px;
+  font-family: sans-serif;
+  margin: 10px auto;
+  width: 90%;
+  max-width: 960px;
+}
+
+header,
+footer {
+  grid-column: 1 / -1;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: rebeccapurple;
+  color: whitesmoke;
+  text-align: center;
+}
+
+main {
+  grid-column: 2;
+  background: #f3f3f3;
+  padding: 10px;
+}
+
+aside {
+  grid-column: 1;
+  border-right: 1px solid rebeccapurple;
+  padding: 10px;
+}
+
+header {
+  grid-row: 1;
+}
+
+footer {
+  grid-row: 3;
+}
+aside {
+  grid-column: 1;
+  grid-row: 2;
+}
+footer {
+  grid-column: 1 / 3;
+  grid-row: 3;
+}
+main {
+  grid-area: content;
+  display: grid;
+  grid-template-rows: 4fr 3fr 3fr;
+  gap: inherit;
+}
+article {
+  padding: 10px;
+  border: 2px solid rebeccapurple;
+  border-radius: 5px;
+} */
+
