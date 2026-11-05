@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio v2 of Jay Nagavkar. Built with mobile-first CSS architecture, fluid layout systems, responsive pictures, and verified zero-overflow viewports.">
+  <link rel="icon" href="assets/Favicon.svg" type="image/svg+xml">
+  <title>Jay Nagavkar | Responsive Portfolio v2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand">Jay Nagavkar</a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section id="about" class="container hero-section">
+      <div>
+        <h1>Front-End Engineer &amp; AI Developer</h1>
+        <p class="lead">
+          Crafting responsive, accessible web applications adhering to web standards and modern layout architectures.
+        </p>
+        <p>
+          Currently completing production web development tasks at Jio Platforms while advancing from native DOM foundations into modern component systems.
+        </p>
+        <p>
+          <a href="#projects" class="btn btn-primary">Explore Portfolio Works</a>
+        </p>
+      </div>
+
+      <picture>
+        <source media="(min-width: 640px)" srcset="assets/profile-logo.svg">
+        <img 
+          src="assets/profile.png" 
+          alt="Illustration portrait of Jay Nagavkar" 
+          class="hero-avatar"
+          width="180" 
+          height="180">
+      </picture>
+    </section>
+
+    <section id="projects" class="container section-padding">
+      <h2>Featured Works</h2>
+      <div class="grid-cards">
+
+        <article class="project-card">
+          <div>
+            <h3>BlindVision Assistive App</h3>
+            <p>
+              Constructed an edge-AI mobile assistive platform with real-time YOLOv5 and directional audio cues to aid visually impaired individuals.
+            </p>
+            <div class="badge-row">
+              <span class="badge">OpenCV</span>
+              <span class="badge">TFLite</span>
+              <span class="badge">Kotlin</span>
+            </div>
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Inspect Repository
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>Credibility Evaluator</h3>
+            <p>
+              Engineered a full-stack text verification interface using TF-IDF and explainability modeling to evaluate imported article integrity.
+            </p>
+            <div class="badge-row">
+              <span class="badge">Python</span>
+              <span class="badge">Flask</span>
+              <span class="badge">LIME</span>
+            </div>
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Inspect Repository
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>Expedition Logistics</h3>
+            <p>
+              Architected a web booking and scheduling platform for expedition workflows, trail tracking, and registration state management.
+            </p>
+            <div class="badge-row">
+              <span class="badge">Flask</span>
+              <span class="badge">PostgreSQL</span>
+              <span class="badge">SQL</span>
+            </div>
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Inspect Repository
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills" class="container section-padding">
+      <h2>Engineering Roadmap &amp; Competencies</h2>
+      
+      <div class="table-responsive">
+        <table>
+          <caption>Monthly Engineering Focus &amp; Applied Tooling</caption>
+          <thead>
+            <tr>
+              <th scope="col">Milestone</th>
+              <th scope="col">Core Subjects</th>
+              <th scope="col">Target Deliverable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Week 1</th>
+              <td>Semantic HTML5, ARIA Landmarks, Native Forms</td>
+              <td>Accessible Semantic Portfolio v1</td>
+            </tr>
+            <tr>
+              <th scope="row">Week 2</th>
+              <td>CSS Architecture, Flexbox, Grid, Responsive Design</td>
+              <td>Production Portfolio v2 (Zero Overflow)</td>
+            </tr>
+            <tr>
+              <th scope="row">Week 3</th>
+              <td>JS Primitives, Scope, Closures, Array Engines</td>
+              <td>Expense Analyzer Logic Module</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact" class="container section-padding">
+      <h2>Contact &amp; Inquiry</h2>
+      <p>Have an inquiry or collaboration proposal? Send a message below:</p>
+
+      <form action="#" method="post" class="contact-form">
+        <div class="form-group">
+          <label for="full-name">Full Name *</label>
+          <input type="text" id="full-name" name="fullName" required class="form-control" placeholder="Jay Nagavkar">
+        </div>
+
+        <div class="form-group">
+          <label for="email-address">Email Address *</label>
+          <input type="email" id="email-address" name="emailAddress" required class="form-control" placeholder="name@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="message-body">Message *</label>
+          <textarea id="message-body" name="messageBody" rows="4" required class="form-control" placeholder="Describe the scope of your inquiry..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Jay Nagavkar. Week 2 Day 10 Responsive Portfolio v2 Milestone.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
