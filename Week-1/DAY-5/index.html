@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio v1 of Jay Nagavkar. Built strictly with semantic HTML5, adhering to web accessibility (a11y) standards, keyboard usability, and native form validation.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Jay Nagavkar | Semantic Portfolio v1</title>
+</head>
+<body>
+
+  <a href="#main-content">Skip to main content</a>
+
+  <header id="top">
+    <h1>Jay Nagavkar</h1>
+    <p>Front-End Development Intern at Jio Platforms | Artificial Intelligence &amp; Data Science Student</p>
+    
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#projects">Featured Projects</a></li>
+        <li><a href="#skills-matrix">Technical Competencies</a></li>
+        <li><a href="#curriculum">Training Roadmap</a></li>
+        <li><a href="#contact">Contact &amp; Inquiry</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <section id="about">
+      <h2>About Me</h2>
+      
+      <figure>
+        <img 
+          src="assets/profile.png" 
+          alt="Illustration portrait of Jay Nagavkar" 
+          width="200" 
+          height="200">
+        <figcaption>Jay Nagavkar &mdash; Front-End Developer Intern</figcaption>
+      </figure>
+
+      <p>
+        I am an engineering student focused on building scalable, accessible, and robust web applications. 
+        This site serves as the final deliverable for Week 1 of an intensive front-end training program, 
+        emphasizing semantic markup, full keyboard navigability, and web accessibility standards without reliance on CSS frameworks.
+      </p>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+
+      <article>
+        <h3>BlindVision &mdash; Assistive Computer Vision Mobile App</h3>
+        <p>
+          Constructed an edge-AI Android application integrating YOLOv5, TensorFlow Lite, and CameraX 
+          with real-time directional audio feedback to improve independent spatial navigation for visually impaired users.
+        </p>
+        <p>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+            Inspect BlindVision repository on GitHub
+          </a>
+        </p>
+      </article>
+
+      <article>
+        <h3>Credibility Evaluation Engine</h3>
+        <p>
+          Developed a full-stack text verification interface leveraging Python classification pipelines to assess 
+          and highlight credibility indicators on imported digital articles.
+        </p>
+        <p>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+            Inspect Credibility Evaluation Engine repository on GitHub
+          </a>
+        </p>
+      </article>
+
+      <article>
+        <h3>Expedition Logistics Portal</h3>
+        <p>
+          Architected a relational web application handling booking workflows, trail itineraries, and user registration 
+          with database-backed state persistence.
+        </p>
+        <p>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+            Inspect Expedition Logistics Portal repository on GitHub
+          </a>
+        </p>
+      </article>
+    </section>
+
+    <section id="skills-matrix">
+      <h2>Technical Competencies</h2>
+      
+      <table border="2">
+        <caption>Core Tooling &amp; Technical Capabilities</caption>
+        <thead>
+          <tr>
+            <th scope="col">Domain</th>
+            <th scope="col">Core Technologies</th>
+            <th scope="col">Application Focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Web Markup</th>
+            <td>HTML5, WAI-ARIA, Semantic Landmarks</td>
+            <td>Accessible Page Architecture &amp; Data Entry</td>
+          </tr>
+          <tr>
+            <th scope="row">Styling</th>
+            <td>CSS3, Flexbox, CSS Grid</td>
+            <td>Fluid &amp; Mobile-First Responsive Layouts</td>
+          </tr>
+          <tr>
+            <th scope="row">Scripting</th>
+            <td>JavaScript (ES6+), TypeScript</td>
+            <td>DOM Interaction &amp; Business Logic</td>
+          </tr>
+          <tr>
+            <th scope="row">Frameworks</th>
+            <td>React, Angular</td>
+            <td>Component-Driven Enterprise Applications</td>
+          </tr>
+          <tr>
+            <th scope="row">Version Control</th>
+            <td>Git, GitHub, Gitea</td>
+            <td>Atomic Commits &amp; Branch Workflows</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="curriculum">
+      <h2>Week 1 Milestones</h2>
+      <ol>
+        <li>Day 1: Project setup, client-server concepts, browser DevTools checklist</li>
+        <li>Day 2: Semantic page landmarks without generic wrapper elements</li>
+        <li>Day 3: Document metadata, accessible figures, and tabular data</li>
+        <li>Day 4: Native form validation, constraints, and fieldset groupings</li>
+        <li>Day 5: Accessibility review, keyboard audit, and final weekly build</li>
+      </ol>
+    </section>
+
+    <section id="contact">
+      <h2>Contact &amp; Work Inquiry</h2>
+      <p>Submit project collaboration inquiries or technical evaluation requests using the form below. Required fields are marked with an asterisk (*).</p>
+
+      <form action="#" method="post">
+
+        <fieldset>
+          <legend>Personal Details</legend>
+
+          <p>
+            <label for="contact-name">Full Name *:</label><br>
+            <input 
+              type="text" 
+              id="contact-name" 
+              name="contactName" 
+              required 
+              minlength="3" 
+              maxlength="50" 
+              placeholder="e.g., Jay Nagavkar">
+          </p>
+
+          <p>
+            <label for="contact-email">Email Address *:</label><br>
+            <input 
+              type="email" 
+              id="contact-email" 
+              name="contactEmail" 
+              required 
+              placeholder="name@domain.com">
+          </p>
+
+          <p>
+            <label for="contact-phone">Phone Number (10 digits) *:</label><br>
+            <input 
+              type="tel" 
+              id="contact-phone" 
+              name="contactPhone" 
+              required 
+              pattern="[0-9]{10}" 
+              title="Please enter a valid 10-digit mobile number without spaces" 
+              placeholder="9876543210">
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Inquiry Scope</legend>
+
+          <p>
+            <label for="inquiry-category">Inquiry Category *:</label><br>
+            <select id="inquiry-category" name="inquiryCategory" required>
+              <option value="">-- Please select an option --</option>
+              <option value="internship">Internship / Role Inquiry</option>
+              <option value="collaboration">Project Collaboration</option>
+              <option value="audit">Accessibility / Code Audit</option>
+              <option value="other">General Inquiry</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="project-message">Message Details * (minimum 15 characters):</label><br>
+            <textarea 
+              id="project-message" 
+              name="projectMessage" 
+              rows="5" 
+              cols="40" 
+              required 
+              minlength="15" 
+              maxlength="1000" 
+              placeholder="Detail your inquiry or collaboration proposal..."></textarea>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Verification &amp; Submission</legend>
+
+          <p>
+            <input type="checkbox" id="consent-check" name="consentCheck" required>
+            <label for="consent-check">I confirm that all submitted details are accurate. *</label>
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Submit Inquiry</button>
+          <button type="reset">Reset Form</button>
+        </p>
+
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Jay Nagavkar. Built strictly with Semantic HTML5 and A11y Standards.</p>
+    <p><a href="#top">Return to Top of Page</a></p>
+  </footer>
+
+</body>
+</html>
