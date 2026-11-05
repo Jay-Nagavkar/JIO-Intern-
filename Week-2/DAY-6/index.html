@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 6: CSS foundations, cascade priority, specificity rules, and box-model metrics.">
+  <title>Day 6: Cascade, Selectors &amp; Box Model</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>CSS Foundations &amp; Box Model Metrics</h1>
+    <p>Day 6 Practical Verification: Specificity layers, margin collapses, and box-sizing calculations.</p>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <h2>1. The Box Model: content-box vs. border-box</h2>
+      <p>
+        Both containers below have their dimensions set to <code>width: 300px</code>, <code>padding: 25px</code>, and <code>border: 10px solid</code>.
+      </p>
+
+      <div class="box-demo-container">
+        <div class="box content-box-example">
+          <strong>box-sizing: content-box</strong>
+          <p>Total rendered width: <strong>370px</strong> (300 + 50 + 20)</p>
+        </div>
+
+        <div class="box border-box-example">
+          <strong>box-sizing: border-box</strong>
+          <p>Total rendered width: <strong>300px</strong> (Padding &amp; border inside)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card specificity-card">
+      <h2>2. Cascade &amp; Specificity Hierarchy</h2>
+      
+      <p>This paragraph matches element selector <code>.specificity-card p</code> (Specificity: 0-0-1).</p>
+      
+      <p class="highlight-text">
+        This paragraph has class <code>.highlight-text</code> (Specificity: 0-1-0) overriding the base element rule.
+      </p>
+      
+      <p class="highlight-text priority-high">
+        This paragraph has chained classes <code>.highlight-text.priority-high</code> (Specificity: 0-2-0) winning over the single class.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Margin &amp; Spacing Normalization</h2>
+      <p>
+        Margins between consecutive block elements collapse into the largest single margin value rather than adding together. 
+        Using predictable padding and uniform box-sizing maintains clean alignment across all viewports.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Jay Nagavkar. Week 2 Day 6 CSS Foundations Module.</p>
+  </footer>
+
+</body>
+</html>
