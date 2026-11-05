@@ -1,0 +1,113 @@
+<form action="#" method="post">
+
+  <fieldset>
+    <legend>Personal Details</legend>
+
+    <p>
+      <label for="applicant-name">Full Name *:</label><br>
+      <input 
+        type="text" 
+        id="applicant-name" 
+        name="applicantName" 
+        required 
+        minlength="3" 
+        maxlength="50" 
+        placeholder="e.g., Jay Nagavkar">
+    </p>
+
+    <p>
+      <label for="contact-email">Email Address *:</label><br>
+      <input 
+        type="email" 
+        id="contact-email" 
+        name="contactEmail" 
+        required 
+        placeholder="name@domain.com">
+    </p>
+
+    <p>
+      <label for="contact-phone">Phone Number (10 Digits) *:</label><br>
+      <input 
+        type="tel" 
+        id="contact-phone" 
+        name="contactPhone" 
+        required 
+        pattern="[0-9]{10}" 
+        title="Please enter a valid 10-digit Indian phone number without spaces or country code" 
+        placeholder="9876543210">
+    </p>
+
+    <button type="submit">Submit</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Inquiry Scope &amp; Budget</legend>
+
+    <p>
+      <label for="inquiry-type">Inquiry Category *:</label><br>
+      <select id="inquiry-type" name="inquiryType" required>
+        <option value="">-- Please Select Category --</option>
+        <option value="internship">Internship / Job Inquiry</option>
+        <option value="collaboration">Project Collaboration</option>
+        <option value="code-review">Code Review &amp; Audit</option>
+        <option value="other">General Discussion</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="timeline-date">Expected Start Date:</label><br>
+      <input 
+        type="date" 
+        id="timeline-date" 
+        name="timelineDate">
+    </p>
+
+    <p>
+      <label for="project-budget">Estimated Budget in INR (5,000 - 500,000):</label><br>
+      <input 
+        type="number" 
+        id="project-budget" 
+        name="projectBudget" 
+        min="5000" 
+        max="500000" 
+        step="1000" 
+        placeholder="50000">
+    </p>
+
+    <p>
+      <label for="inquiry-details">Detailed Requirements * (Min 15 chars):</label><br>
+      <textarea 
+        id="inquiry-details" 
+        name="inquiryDetails" 
+        rows="5" 
+        cols="40" 
+        required 
+        minlength="15" 
+        maxlength="800" 
+        placeholder="Enter scope, deliverables, and expectations..."></textarea>
+    </p>
+  </fieldset>
+  <fieldset>
+    <legend>Communication Preferences &amp; Consent</legend>
+
+    <p>Preferred Contact Channel:</p>
+    <p>
+      <input type="radio" id="pref-email" name="preferredChannel" value="email" checked>
+      <label for="pref-email">Email</label>
+
+      <input type="radio" id="pref-phone" name="preferredChannel" value="phone">
+      <label for="pref-phone">Phone / WhatsApp</label>
+    </p>
+
+    <p>
+      <input type="checkbox" id="accuracy-check" name="accuracyCheck" required>
+      <label for="accuracy-check">I verify that the information provided is accurate. *</label>
+    </p>
+  </fieldset>
+
+  <p>
+    <button type="submit">Submit Inquiry</button>
+    <button type="reset">Reset Fields</button>
+  </p>
+
+</form> 
