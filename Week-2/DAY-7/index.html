@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 7: CSS typography scale, color variables, spacing tokens, and custom properties demonstration.">
+  <title>Day 7: Typography, Color, Spacing &amp; Variables</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Design Tokens &amp; Custom Properties</h1>
+    <p class="text-muted">Day 7 Implementation: Scalable typography, rem-based spacing, and CSS variables.</p>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <span class="badge">Architecture</span>
+      <h2>1. The Root Variable Pattern</h2>
+      <p>
+        By declaring custom properties under the <code class="code-inline">:root</code> pseudo-class, design values cascade across the whole document. If a theme color or base spacing unit updates, it recalculates globally without touching component declarations.
+      </p>
+      <p>
+        Base unit: <code class="code-inline">--space-4: 1rem (16px)</code>. All layout gaps and card paddings map to multiples of this base scale.
+      </p>
+    </section>
+
+    <section class="card">
+      <span class="badge">Color System</span>
+      <h2>2. Cohesive Palette Tokens</h2>
+      <p class="text-muted">Inspecting primary tokens and contrast-verified accents:</p>
+
+      <div class="color-swatches">
+        <div class="swatch">
+          <div class="swatch-box bg-primary"></div>
+          <strong>Primary</strong>
+          <p class="text-muted">#0284c7</p>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch-box bg-primary-dark"></div>
+          <strong>Primary Dark</strong>
+          <p class="text-muted">#0369a1</p>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch-box bg-primary-light"></div>
+          <strong>Primary Light</strong>
+          <p class="text-muted">#e0f2fe</p>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch-box bg-canvas"></div>
+          <strong>Canvas BG</strong>
+          <p class="text-muted">#f8fafc</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="badge">Typography &amp; Scale</span>
+      <h2>3. Hierarchy Demonstration</h2>
+      <p>
+        Text scales down proportionally from <code class="code-inline">h1 (2rem)</code> through <code class="code-inline">h3 (1.25rem)</code> and <code class="code-inline">body (1rem)</code>, maintaining readable line length and vertical rhythm.
+      </p>
+      
+      <p>
+        Buttons utilize relative <code class="code-inline">em</code> units for padding so their size scales automatically if the parent font size changes.
+      </p>
+
+      <a href="#demo" class="btn btn-primary">Primary Token Action</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Jay Nagavkar. Week 2 Day 7 Design Tokens Module.</p>
+  </footer>
+
+</body>
+</html>
