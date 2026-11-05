@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 8: CSS Flexbox layout patterns, alignment axes, and flex-grow metrics.">
+  <title>Day 8: CSS Flexbox Patterns</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>  
+
+  <div class="container">
+
+    <header class="site-header">
+      <a href="#" class="brand">Jay Nagavkar</a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#cards">Card Deck</a></li>
+          <li><a href="#media">Media Objects</a></li>
+          <li><a href="#controls">Form Controls</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+
+      <section id="cards" class="section-block">
+        <h2>1. Flexbox Card Deck (flex: 1 1 250px)</h2>
+        <div class="card-deck">
+          <article class="card">
+            <div class="card-content">
+              <h3>Flex Direction</h3>
+              <p>Controls the main axis direction (row, row-reverse, column, column-reverse) determining how items stack.</p>
+            </div>
+            <div class="card-action">
+              <button type="button" class="btn">Inspect Axis</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-content">
+              <h3>Justify Content</h3>
+              <p>Aligns items along the main axis: flex-start, center, flex-end, space-between, or space-around.</p>
+            </div>
+            <div class="card-action">
+              <button type="button" class="btn">Inspect Justify</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-content">
+              <h3>Align Items</h3>
+              <p>Governs item alignment across the cross-axis, defaulting to stretch to provide uniform card heights.</p>
+            </div>
+            <div class="card-action">
+              <button type="button" class="btn">Inspect Cross-Axis</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="media" class="section-block">
+        <h2>2. Media Object Component Pattern</h2>
+        
+        <div class="media-object">
+          <div class="media-badge">01</div>
+          <div class="media-body">
+            <h4>Fixed Icon &amp; Fluid Body</h4>
+            <p>The badge is fixed to 48px using flex: 0 0 48px, while the textual body expands to occupy all remaining width via flex: 1.</p>
+          </div>
+        </div>
+
+        <div class="media-object">
+          <div class="media-badge">02</div>
+          <div class="media-body">
+            <h4>Cross-Axis Alignment</h4>
+            <p>Using align-items: flex-start prevents the badge from stretching vertically when the paragraph text wraps across multiple lines.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="controls" class="section-block">
+        <h2>3. Single-Line Flexbox Form Control</h2>
+        <form action="#" method="get" class="form-row">
+          <input 
+            type="text" 
+            class="input-stretch" 
+            placeholder="Search documentation, classes, and properties..." 
+            aria-label="Search">
+          <button type="submit" class="btn">Search</button>
+        </form>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

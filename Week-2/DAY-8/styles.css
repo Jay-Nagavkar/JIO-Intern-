@@ -1,0 +1,199 @@
+/* 1. Global Reset & Tokens */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary: #0284c7;
+  --color-primary-dark: #0369a1;
+  --color-bg-canvas: #f8fafc;
+  --color-bg-surface: #ffffff;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  --radius-md: 8px;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+}
+
+body {
+  font-family: sans-serif;
+  line-height: 1.5;
+  color: var(--color-text-main);
+  background-color: var(--color-bg-canvas);
+  padding: var(--space-8) var(--space-4);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* 2. Flex Pattern: Navigation Header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--color-text-main);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.nav-list a:hover {
+  color: var(--color-primary);
+}
+
+/* 3. Section Containers */
+.section-block {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.section-block h2 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-2);
+}
+
+/* 4. Flex Pattern: Responsive Card Deck */
+.card-deck {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.card {
+  /* flex: grow | shrink | basis */
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  background-color: var(--color-bg-canvas);
+}
+
+.card-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: var(--space-2);
+}
+
+.card-content p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.card-action {
+  margin-top: auto;
+}
+
+/* 5. Flex Pattern: Media Object */
+.media-object {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-canvas);
+  margin-bottom: var(--space-4);
+}
+
+.media-badge {
+  flex: 0 0 48px;
+  height: 48px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: var(--radius-md);
+}
+
+.media-body {
+  flex: 1;
+}
+
+.media-body h4 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.media-body p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* 6. Flex Pattern: Inline Form Control Row */
+.form-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-4);
+}
+
+.input-stretch {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+
+.input-stretch:focus {
+  outline: 2px solid var(--color-primary);
+}
+
+.btn {
+  flex: 0 0 auto;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--color-primary-dark);
+}
