@@ -1,0 +1,163 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary: #0284c7;
+  --color-primary-dark: #0369a1;
+  --color-bg-canvas: #f8fafc;
+  --color-bg-surface: #ffffff;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  --radius-md: 8px;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text-main);
+  background-color: var(--color-bg-canvas);
+  padding: var(--space-8) var(--space-4);
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.section-block {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.section-block h2 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-2);
+}
+
+/* 1. Grid Pattern: Application Dashboard Shell via Named Areas */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header  header"
+    "sidebar content"
+    "footer  footer";
+  gap: var(--space-4);
+  min-height: 320px;
+}
+
+.grid-area-header {
+  grid-area: header;
+  background-color: #e0f2fe;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.grid-area-sidebar {
+  grid-area: sidebar;
+  background-color: var(--color-bg-canvas);
+  border: 1px solid var(--color-border);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.grid-area-sidebar ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.grid-area-sidebar a {
+  text-decoration: none;
+  color: var(--color-text-main);
+  font-size: 0.875rem;
+}
+
+.grid-area-content {
+  grid-area: content;
+  background-color: var(--color-bg-canvas);
+  border: 1px solid var(--color-border);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.grid-area-footer {
+  grid-area: footer;
+  background-color: #f1f5f9;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* 2. Grid Pattern: Auto-Fit MinMax Fluid Deck */
+.autofit-deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.grid-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  background-color: var(--color-bg-canvas);
+}
+
+.grid-card h3 {
+  font-size: 1rem;
+  margin-bottom: var(--space-2);
+  color: var(--color-primary-dark);
+}
+
+.grid-card p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* 3. Grid Pattern: Asymmetric Feature Showcase (Span Tracks) */
+.asymmetric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.feature-box {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-canvas);
+}
+
+.feature-box.featured-span {
+  grid-column: span 2;
+  background-color: #0369a1;
+  color: #ffffff;
+}
+
+.feature-box.featured-span h3 {
+  color: #ffffff;
+}
+
+.feature-box.featured-span p {
+  color: #e0f2fe;
+}

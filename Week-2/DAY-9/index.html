@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 9: CSS Grid layout architectures, fractional tracks, minmax autosizing, and named template areas.">
+  <title>Day 9: CSS Grid Architecture</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <header class="section-block">
+      <h1>CSS Grid Architecture &amp; Multi-Track Systems</h1>
+      <p style="color: var(--color-text-muted);">Day 9 Implementation: Two-dimensional layouts, fractional scaling, and template areas.</p>
+    </header>
+
+    <main>
+
+      <section class="section-block">
+        <h2>1. Application Shell (grid-template-areas)</h2>
+        <div class="dashboard-grid">
+          <header class="grid-area-header">Workspace Header Area</header>
+          <aside class="grid-area-sidebar">
+            <ul>
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#analytics">Analytics</a></li>
+              <li><a href="#settings">Settings</a></li>
+            </ul>
+          </aside>
+          <div class="grid-area-content">
+            <h3>Primary Content Track</h3>
+            <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-top: 0.5rem;">
+              Defined via named areas: "header header", "sidebar content", "footer footer".
+              Coordinates row and column boundaries seamlessly.
+            </p>
+          </div>
+          <footer class="grid-area-footer">Status: All tracks synchronized</footer>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2>2. Auto-Fit MinMax Grid (repeat(auto-fit, minmax(220px, 1fr)))</h2>
+        <div class="autofit-deck">
+          <article class="grid-card">
+            <h3>Fractional Unit (fr)</h3>
+            <p>Distributes fractional leftover space equally among defined track columns.</p>
+          </article>
+          <article class="grid-card">
+            <h3>MinMax Function</h3>
+            <p>Enforces minimum readable width while permitting fluid expansion to fill rows.</p>
+          </article>
+          <article class="grid-card">
+            <h3>Auto-Fit vs Auto-Fill</h3>
+            <p>Auto-fit expands existing tracks to fill space; auto-fill reserves empty tracks.</p>
+          </article>
+          <article class="grid-card">
+            <h3>Implicit Tracks</h3>
+            <p>Items exceeding the explicit grid automatically spawn structured implicit rows.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2>3. Asymmetric Track Spanning (grid-column: span 2)</h2>
+        <div class="asymmetric-grid">
+          <div class="feature-box featured-span">
+            <h3>Primary Metric Highlight (Spans 2 Columns)</h3>
+            <p>Spans two horizontal tracks simultaneously while the sibling elements wrap into standard 1fr slots.</p>
+          </div>
+          <div class="feature-box">
+            <h3 style="font-size: 1rem; color: var(--color-primary-dark);">Sub-Metric A</h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted);">Occupies 1 column track.</p>
+          </div>
+          <div class="feature-box">
+            <h3 style="font-size: 1rem; color: var(--color-primary-dark);">Sub-Metric B</h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted);">Occupies 1 column track.</p>
+          </div>
+          <div class="feature-box">
+            <h3 style="font-size: 1rem; color: var(--color-primary-dark);">Sub-Metric C</h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted);">Occupies 1 column track.</p>
+          </div>
+          <div class="feature-box">
+            <h3 style="font-size: 1rem; color: var(--color-primary-dark);">Sub-Metric D</h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted);">Occupies 1 column track.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
