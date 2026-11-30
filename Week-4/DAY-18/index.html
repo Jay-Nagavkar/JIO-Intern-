@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 18: Public JSON API integration with async/await and loading, success, and error state handling.">
+  <title>Day 18: Public JSON API &amp; Async States</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Public JSON API Explorer</h1>
+      <p class="subtitle">Day 18 Practice: async/await, response.json(), and Loading / Success / Error States</p>
+    </header>
+
+    <section class="control-panel">
+      <div class="controls-row">
+        <div class="select-group">
+          <label for="author-select">Filter by Author:</label>
+          <select id="author-select" class="select-input">
+            <option value="all">All Authors (10 Posts)</option>
+            <option value="1">Author #1</option>
+            <option value="2">Author #2</option>
+            <option value="3">Author #3</option>
+          </select>
+        </div>
+
+        <div class="button-group">
+          <button type="button" id="reload-btn" class="btn btn-primary">Fetch JSON Data</button>
+          <button type="button" id="error-btn" class="btn btn-danger">Test 404 Error State</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="state-banner" class="state-banner hidden" role="status" aria-live="polite"></div>
+
+    <section id="results-section" aria-label="Parsed API Results">
+      <div id="posts-grid" class="posts-grid"></div>
+    </section>
+  </main>
+
+</body>
+</html>
