@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 17: Handling click, input, and submit events with live validation and event delegation.">
+  <title>Day 17: Events, Validation &amp; Delegation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Frontend Issue &amp; Bug Tracker</h1>
+      <p class="subtitle">Week 4 Day 17: Input, Submit &amp; Delegated Click Events</p>
+    </header>
+
+    <section class="panel">
+      <form id="issue-form" class="issue-form" novalidate>
+        <div class="field-row">
+          <div class="field-group field-grow">
+            <div class="label-row">
+              <label for="issue-title">Issue Summary *</label>
+              <span id="char-counter" class="char-counter">0 / 60</span>
+            </div>
+            <input
+              type="text"
+              id="issue-title"
+              name="issueTitle"
+              class="text-input"
+              maxlength="60"
+              placeholder="Type something descriptive..."
+              autocomplete="off"
+              required>
+            <p id="title-error" class="error-text" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="issue-severity">Severity</label>
+            <select id="issue-severity" name="issueSeverity" class="select-input">
+              <option value="Minor">Minor</option>
+              <option value="Major">Major</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Log Issue</button>
+          <button type="button" id="clear-resolved-btn" class="btn btn-secondary">Clear Resolved</button>
+        </div>
+      </form>
+
+      <div class="list-controls">
+        <div class="search-wrapper">
+          <label for="search-input" class="sr-only">Filter logged issues</label>
+          <input
+            type="search"
+            id="search-input"
+            class="text-input"
+            placeholder="Type to filter issues in real time...">
+        </div>
+        <span id="status-summary" class="status-summary" aria-live="polite">0 open</span>
+      </div>
+
+      <ul id="issue-list" class="issue-list"></ul>
+    </section>
+  </main>
+
+</body>
+</html>
