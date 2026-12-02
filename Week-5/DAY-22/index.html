@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 22: TypeScript typed functions, callbacks, and union narrowing.">
+  <title>Day 22: Functions &amp; Narrowing</title>
+</head>
+<body>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>CI/CD Event Stream Inspector</h1>
+      <p class="subtitle">Week 5 Day 22: Typed Callbacks, typeof, Equality, "in" Operator &amp; Discriminated Unions</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls-bar">
+        <div id="kind-filters" class="filter-group" role="group" aria-label="Filter by event kind">
+          <button type="button" class="filter-btn active" data-kind="all">All Events</button>
+          <button type="button" class="filter-btn" data-kind="deploy">Deployments</button>
+          <button type="button" class="filter-btn" data-kind="alert">Alerts</button>
+          <button type="button" class="filter-btn" data-kind="artifact">Artifacts</button>
+        </div>
+
+        <div class="lookup-box">
+          <label for="lookup-input" class="sr-only">Lookup by ID number or keyword</label>
+          <input
+            type="text"
+            id="lookup-input"
+            class="text-input"
+            placeholder="Search keyword or exact ID (e.g. 102)...">
+        </div>
+      </div>
+
+      <div class="meta-bar">
+        <span id="stream-stats" class="stats-label" aria-live="polite">0 events</span>
+        <span id="retry-summary" class="retry-pill">0 retryable items</span>
+      </div>
+
+      <ul id="event-list" class="event-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
