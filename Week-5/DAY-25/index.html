@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 25 Milestone: Typed TypeScript migration of the RepoPulse API Search and Bookmark Dashboard.">
+  <title>Day 25: RepoPulse TypeScript Migration</title>
+</head>
+<body>
+
+  <main class="container">
+    <header class="app-header">
+      <div>
+        <h1>RepoPulse Explorer (TypeScript)</h1>
+        <p class="subtitle">Week 5 Milestone: Strictly Typed API Responses, Runtime Guards &amp; ES Modules</p>
+      </div>
+      <div class="view-tabs" role="tablist" aria-label="Dashboard views">
+        <button type="button" class="tab-btn active" data-view="explore" role="tab" aria-selected="true">
+          Explore API
+        </button>
+        <button type="button" class="tab-btn" data-view="bookmarks" role="tab" aria-selected="false">
+          Saved (<span id="bookmark-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <section class="toolbar-card">
+      <form id="search-form" class="search-form" novalidate>
+        <div class="input-group">
+          <label for="query-input" class="sr-only">Search GitHub repositories</label>
+          <input
+            type="text"
+            id="query-input"
+            class="form-control"
+            value="typescript"
+            placeholder="Search repositories (e.g., typescript, react, angular)..."
+            autocomplete="off"
+            required>
+          <select id="sort-select" class="form-select" aria-label="Sort repositories">
+            <option value="stars">Most Stars</option>
+            <option value="updated">Recently Updated</option>
+            <option value="forks">Most Forks</option>
+          </select>
+          <button type="submit" id="search-btn" class="btn btn-primary">Search</button>
+        </div>
+        <p id="validation-msg" class="validation-msg" role="alert" aria-live="assertive"></p>
+      </form>
+
+      <div class="filter-row">
+        <label for="local-filter" class="sr-only">Filter displayed cards</label>
+        <input
+          type="search"
+          id="local-filter"
+          class="form-control filter-input"
+          placeholder="Filter current cards by name or language...">
+        <span id="results-meta" class="meta-label" aria-live="polite">0 repositories</span>
+      </div>
+    </section>
+
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <section aria-label="Repository results">
+      <div id="repo-grid" class="repo-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
