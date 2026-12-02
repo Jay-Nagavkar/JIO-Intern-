@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 24: TypeScript generics, classes, and modular ES architecture.">
+  <title>Day 24: Generics, Classes &amp; Modules</title>
+</head>
+<body>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Sprint Asset Repository</h1>
+      <p class="subtitle">Week 5 Day 24: Generic Helpers, Typed Repository Class &amp; ES Module Boundaries</p>
+    </header>
+
+    <section class="panel">
+      <form id="asset-form" class="asset-form" novalidate>
+        <div class="form-row">
+          <div class="field-group field-grow">
+            <label for="asset-name">Asset Title *</label>
+            <input
+              type="text"
+              id="asset-name"
+              class="form-control"
+              placeholder="e.g., Auth Service Type Definitions"
+              autocomplete="off"
+              required>
+          </div>
+
+          <div class="field-group">
+            <label for="asset-category">Category</label>
+            <select id="asset-category" class="form-control">
+              <option value="Component">Component</option>
+              <option value="Service">Service</option>
+              <option value="Utility">Utility</option>
+              <option value="Model">Model</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="asset-points">Story Points *</label>
+            <input
+              type="number"
+              id="asset-points"
+              class="form-control points-input"
+              min="1"
+              max="21"
+              value="3"
+              required>
+          </div>
+        </div>
+
+        <p id="form-error" class="error-msg" role="alert" aria-live="assertive"></p>
+
+        <button type="submit" class="btn btn-primary">Add to Repository</button>
+      </form>
+
+      <div class="toolbar">
+        <div id="category-filters" class="filter-group" role="group" aria-label="Filter by asset category">
+          <button type="button" class="filter-btn active" data-category="All">All</button>
+          <button type="button" class="filter-btn" data-category="Component">Component</button>
+          <button type="button" class="filter-btn" data-category="Service">Service</button>
+          <button type="button" class="filter-btn" data-category="Utility">Utility</button>
+          <button type="button" class="filter-btn" data-category="Model">Model</button>
+        </div>
+
+        <div class="sort-box">
+          <label for="sort-field">Sort by:</label>
+          <select id="sort-field" class="form-control sort-select">
+            <option value="id">ID (Ascending)</option>
+            <option value="name">Title (A–Z)</option>
+            <option value="points">Story Points</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span id="repo-count" class="stats-text" aria-live="polite">0 items</span>
+        <span id="points-badge" class="points-pill">0 total pts</span>
+      </div>
+
+      <div id="assets-grid" class="assets-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
