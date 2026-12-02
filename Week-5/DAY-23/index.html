@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 23: Modeling API domain data with TypeScript interfaces, type aliases, readonly, and optional properties.">
+  <title>Day 23: Object Types, Aliases &amp; Interfaces</title>
+</head>
+<body>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>API Service &amp; Endpoint Registry</h1>
+      <p class="subtitle">Week 5 Day 23: Interfaces, Type Aliases, readonly &amp; Optional Properties</p>
+    </header>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div id="method-filters" class="filter-group" role="group" aria-label="Filter by HTTP method">
+          <button type="button" class="filter-btn active" data-method="ALL">All Methods</button>
+          <button type="button" class="filter-btn" data-method="GET">GET</button>
+          <button type="button" class="filter-btn" data-method="POST">POST</button>
+          <button type="button" class="filter-btn" data-method="PUT">PUT</button>
+          <button type="button" class="filter-btn" data-method="DELETE">DELETE</button>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="active-only-toggle">
+          <span>Hide Deprecated Endpoints</span>
+        </label>
+      </div>
+
+      <div class="summary-bar">
+        <span id="endpoint-count" class="count-text" aria-live="polite">0 endpoints</span>
+        <span id="auth-summary" class="auth-pill">0 authenticated</span>
+      </div>
+
+      <div id="registry-grid" class="registry-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
