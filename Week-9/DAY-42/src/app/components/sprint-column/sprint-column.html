@@ -1,0 +1,14 @@
+<section class="board-column">
+  <header class="column-header">
+    <h3>{{ heading }}</h3>
+    <span class="column-count">{{ tasks.length }}</span>
+  </header>
+
+  <div class="column-cards">
+    @for (item of tasks; track item.id) {
+      <app-task-card [task]="item" />
+    } @empty {
+      <p class="empty-slot">No tasks in this lane.</p>
+    }
+  </div>
+</section>

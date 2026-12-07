@@ -1,0 +1,10 @@
+<article class="task-card">
+  <div class="task-top">
+    <span class="task-category">{{ task.category }}</span>
+    <span class="priority-badge" [attr.data-priority]="task.priority">
+      {{ task.priority }}
+    </span>
+  </div>
+  <h4 class="task-title">{{ task.title }}</h4>
+  <p class="task-estimate">Estimate: {{ task.estimateHours }}h</p>
+</article>
