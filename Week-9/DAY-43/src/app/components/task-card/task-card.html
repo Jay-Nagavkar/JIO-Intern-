@@ -1,0 +1,36 @@
+<article
+  class="task-card"
+  [class.highlighted]="task.highlighted"
+  [attr.data-status]="task.status"
+>
+  <div class="task-top">
+    <span class="task-category">{{ task.category }}</span>
+    <span class="priority-badge" [attr.data-priority]="task.priority">
+      {{ task.priority }}
+    </span>
+  </div>
+
+  <h4 class="task-title">{{ task.title }}</h4>
+  <p class="task-estimate">Estimate: {{ task.estimateHours }}h</p>
+
+  <div class="task-actions">
+    <button
+      type="button"
+      class="btn-pin"
+      [attr.aria-pressed]="task.highlighted"
+      (click)="toggleHighlight.emit(task.id)"
+    >
+      {{ task.highlighted ? 'Pinned' : 'Pin' }}
+    </button>
+
+    <button
+      type="button"
+      class="btn-advance"
+      [disabled]="task.status === 'done'"
+      [attr.aria-label]="nextStageLabel + ' for ' + task.title"
+      (click)="advanceStatus.emit(task.id)"
+    >
+      {{ nextStageLabel }}
+    </button>
+  </div>
+</article>
