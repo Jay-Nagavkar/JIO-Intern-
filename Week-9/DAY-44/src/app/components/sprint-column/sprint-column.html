@@ -1,0 +1,23 @@
+<section class="board-column" [class.compact]="compact">
+  <header class="column-header">
+    <h3>{{ heading }}</h3>
+    <span class="column-count">{{ tasks.length }}</span>
+  </header>
+
+  <div class="column-cards">
+    @for (item of tasks; track item.id) {
+      <app-task-card
+        [task]="item"
+        (toggleHighlight)="toggleHighlight.emit($event)"
+        (advanceStatus)="advanceStatus.emit($event)"
+        (removeTask)="removeTask.emit($event)"
+      />
+    } @empty {
+      @if (hasActiveFilters) {
+        <p class="empty-slot">No matching tasks in {{ heading }}.</p>
+      } @else {
+        <p class="empty-slot">No tasks in this lane yet.</p>
+      }
+    }
+  </div>
+</section>
