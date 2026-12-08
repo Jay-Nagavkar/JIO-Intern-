@@ -1,0 +1,77 @@
+@if (store.selectedTask(); as activeTask) {
+  <aside aria-labelledby="inspector-heading" class="inspector-panel">
+    <div class="inspector-top">
+      <div>
+        <span class="inspector-eyebrow">Active Deliverable Inspector</span>
+        <h3 id="inspector-heading">{{ activeTask.title }}</h3>
+      </div>
+
+      <button
+        type="button"
+        class="btn-close"
+        aria-label="Close deliverable inspector"
+        (click)="store.clearSelection()"
+      >
+        Close
+      </button>
+    </div>
+
+    @if (activeTask.acceptanceNotes) {
+      <p class="inspector-notes">
+        <strong>Acceptance Criteria:</strong> {{ activeTask.acceptanceNotes }}
+      </p>
+    }
+
+    <div class="inspector-grid">
+      <div class="inspector-field">
+        <span class="meta-label">Category &amp; Effort</span>
+        <strong>{{ activeTask.category }} &bull; {{ activeTask.estimateHours }}h</strong>
+      </div>
+
+      <div class="inspector-field">
+        <label for="inspector-status">Workflow Lane</label>
+        <select
+          id="inspector-status"
+          [value]="activeTask.status"
+          (change)="onStatusChange(activeTask.id, $event)"
+        >
+          <option value="backlog">Backlog</option>
+          <option value="in-progress">In Progress</option>
+          <option value="done">Completed</option>
+        </select>
+      </div>
+
+      <div class="inspector-field">
+        <label for="inspector-priority">Priority Level</label>
+        <select
+          id="inspector-priority"
+          [value]="activeTask.priority"
+          (change)="onPriorityChange(activeTask.id, $event)"
+        >
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+
+      <div class="inspector-actions">
+        <button
+          type="button"
+          class="btn-pin-toggle"
+          [attr.aria-pressed]="activeTask.highlighted"
+          (click)="store.toggleHighlight(activeTask.id)"
+        >
+          {{ activeTask.highlighted ? 'Unpin Focus' : 'Pin Focus' }}
+        </button>
+
+        <button
+          type="button"
+          class="btn-delete"
+          (click)="store.removeTask(activeTask.id)"
+        >
+          Delete Task
+        </button>
+      </div>
+    </div>
+  </aside>
+}

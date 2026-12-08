@@ -1,0 +1,147 @@
+<section
+  aria-labelledby="composer-heading"
+  class="composer-card"
+  [class.edit-mode]="isEditMode"
+>
+  <div class="composer-header">
+    <div>
+      <h3 id="composer-heading">
+        {{ isEditMode ? 'Edit Deliverable' : 'Create Deliverable' }}
+      </h3>
+      <p class="composer-subtitle">
+        @if (isEditMode) {
+          Updating existing task fields with synchronous validation, reset, and cancel controls.
+        } @else {
+          Add a new deliverable using typed FormGroup, FormControl, and synchronous validators.
+        }
+      </p>
+    </div>
+
+    <div class="header-pills">
+      <span class="mode-pill" [class.editing]="isEditMode">
+        {{ isEditMode ? 'Edit Mode' : 'Create Mode' }}
+      </span>
+      <span class="form-status-pill" [class.valid]="taskForm.valid">
+        {{ taskForm.valid ? 'Form Valid' : 'Validation Active' }}
+      </span>
+    </div>
+  </div>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate class="reactive-form">
+    <div class="form-row-main">
+      <div class="field-group field-grow">
+        <div class="label-row">
+          <label for="rf-title">Deliverable Title *</label>
+          <span class="char-hint">{{ taskForm.controls.title.value.trim().length }}/80</span>
+        </div>
+        <input
+          id="rf-title"
+          type="text"
+          formControlName="title"
+          [attr.aria-invalid]="!!titleErrorMessage"
+          [attr.aria-describedby]="titleErrorMessage ? 'rf-title-error' : null"
+          placeholder="e.g. Implement create and edit reactive form flow"
+        />
+        @if (titleErrorMessage; as msg) {
+          <p id="rf-title-error" class="field-error" role="alert">{{ msg }}</p>
+        }
+      </div>
+
+      <div class="field-group">
+        <label for="rf-category">Category *</label>
+        <select id="rf-category" formControlName="category">
+          @for (cat of categories(); track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="rf-priority">Priority *</label>
+        <select id="rf-priority" formControlName="priority">
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+
+      @if (isEditMode) {
+        <div class="field-group">
+          <label for="rf-status">Workflow Lane *</label>
+          <select id="rf-status" formControlName="status">
+            <option value="backlog">Backlog</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Completed</option>
+          </select>
+        </div>
+      }
+
+      <div class="field-group field-hours">
+        <label for="rf-hours">Hours (1–16) *</label>
+        <input
+          id="rf-hours"
+          type="number"
+          min="1"
+          max="16"
+          formControlName="estimateHours"
+          [attr.aria-invalid]="!!hoursErrorMessage"
+          [attr.aria-describedby]="hoursErrorMessage ? 'rf-hours-error' : null"
+        />
+        @if (hoursErrorMessage; as msg) {
+          <p id="rf-hours-error" class="field-error" role="alert">{{ msg }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="label-row">
+        <label for="rf-notes">Acceptance Criteria &amp; Notes</label>
+        <span class="char-hint">
+          {{ taskForm.controls.acceptanceNotes.value.trim().length }}/240
+        </span>
+      </div>
+      <textarea
+        id="rf-notes"
+        rows="2"
+        formControlName="acceptanceNotes"
+        [attr.aria-invalid]="!!notesErrorMessage"
+        [attr.aria-describedby]="notesErrorMessage ? 'rf-notes-error' : 'rf-notes-hint'"
+        placeholder="Define completion criteria (required 15+ chars for High priority deliverables)..."
+      ></textarea>
+      <p id="rf-notes-hint" class="field-hint">
+        Optional for Low/Medium tasks; required (15+ characters) when Priority is set to High.
+      </p>
+      @if (notesErrorMessage; as msg) {
+        <p id="rf-notes-error" class="field-error" role="alert">{{ msg }}</p>
+      }
+    </div>
+
+    @if (policyErrorMessage; as groupMsg) {
+      <div class="policy-alert" role="alert">
+        {{ groupMsg }}
+      </div>
+    }
+
+    <div class="form-footer-actions">
+      <div class="button-pair">
+        <button type="submit" class="btn-submit">
+          {{ isEditMode ? 'Save Deliverable Changes' : '+ Add Deliverable to Backlog' }}
+        </button>
+        <button type="button" class="btn-clear" (click)="resetForm()">
+          {{ isEditMode ? 'Reset Changes' : 'Reset Form' }}
+        </button>
+        @if (isEditMode) {
+          <button type="button" class="btn-cancel" (click)="handleCancel()">
+            Cancel Edit
+          </button>
+        }
+      </div>
+
+      @if (feedbackMessage(); as notice) {
+        <p class="submit-success" role="status">
+          {{ notice }}
+        </p>
+      }
+    </div>
+  </form>
+</section>
