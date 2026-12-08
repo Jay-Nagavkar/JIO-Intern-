@@ -1,0 +1,63 @@
+<article
+  class="task-card"
+  [class.highlighted]="task().highlighted"
+  [attr.data-status]="task().status"
+>
+  <div class="task-top">
+    <div class="badge-cluster">
+      <span class="task-category">{{ task().category }}</span>
+      @if (task().highlighted) {
+        <span class="pinned-tag">Focus</span>
+      }
+    </div>
+
+    <span class="priority-badge" [attr.data-priority]="task().priority">
+      {{ task().priority }}
+    </span>
+  </div>
+
+  <h4 class="task-title">{{ task().title }}</h4>
+
+  <div class="task-meta-row">
+    <span class="task-estimate">Estimate: {{ task().estimateHours }}h</span>
+    @if (task().status === 'done') {
+      <span class="stage-note done">Verified</span>
+    } @else if (task().status === 'in-progress') {
+      <span class="stage-note active">Active work</span>
+    } @else {
+      <span class="stage-note">Queued</span>
+    }
+  </div>
+
+  <div class="task-actions">
+    <div class="left-actions">
+      <button
+        type="button"
+        class="btn-pin"
+        [attr.aria-pressed]="task().highlighted"
+        (click)="toggleHighlight.emit(task().id)"
+      >
+        {{ task().highlighted ? 'Unpin' : 'Pin' }}
+      </button>
+
+      <button
+        type="button"
+        class="btn-remove"
+        [attr.aria-label]="'Delete ' + task().title"
+        (click)="removeTask.emit(task().id)"
+      >
+        Delete
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="btn-advance"
+      [disabled]="task().status === 'done'"
+      [attr.aria-label]="nextStageLabel + ' for ' + task().title"
+      (click)="advanceStatus.emit(task().id)"
+    >
+      {{ nextStageLabel }}
+    </button>
+  </div>
+</article>
