@@ -1,0 +1,18 @@
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">SB</span>
+      <div>
+        <h1 class="brand-title">{{ appTitle }}</h1>
+        <p class="brand-subtitle">Hybrid Signal Input/Output &amp; Shared Service Flows</p>
+      </div>
+    </div>
+
+    <div class="header-badges">
+      <span class="live-stat-pill">
+        {{ store.tasks().length }} Tasks &bull; {{ store.completionPercent() }}% Done
+      </span>
+      <span class="module-badge">{{ moduleBadge }}</span>
+    </div>
+  </div>
+</header>
