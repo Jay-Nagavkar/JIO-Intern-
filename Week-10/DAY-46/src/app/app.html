@@ -1,0 +1,161 @@
+<div class="shell">
+  <app-navbar />
+
+  <main class="main-container">
+    <section aria-labelledby="overview-heading" class="section-block">
+      <div class="header-toolbar">
+        <div>
+          <h2 id="overview-heading">Fine-Grained Reactivity with Signals</h2>
+          <p class="subcopy">
+            Managing writable state with signal(), deriving filtered views with computed(), and
+            persisting changes with effect().
+          </p>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn-density" (click)="restoreDefaultBoard()">
+            Reset Sample Data
+          </button>
+          <button
+            type="button"
+            class="btn-density"
+            [attr.aria-pressed]="compactDensity()"
+            (click)="toggleDensity()"
+          >
+            {{ compactDensity() ? 'Switch to Standard View' : 'Switch to Compact View' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-wrapper" aria-label="Sprint completion progress">
+        <div class="progress-label-row">
+          <span>Sprint Progress</span>
+          <strong>{{ completionPercent() }}%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" [style.width.%]="completionPercent()"></div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        @for (metric of metrics(); track metric.id) {
+          <app-metric-card [metric]="metric" />
+        }
+      </div>
+    </section>
+
+    <app-task-composer
+      [categories]="categories"
+      (createTask)="handleCreateTask($event)"
+    />
+
+    <section aria-labelledby="filter-heading" class="panel-card">
+      <div class="filter-header-row">
+        <h3 id="filter-heading">Filter Deliverables</h3>
+        @if (hasActiveFilters()) {
+          <button type="button" class="btn-reset" (click)="resetFilters()">
+            Reset Active Filters
+          </button>
+        }
+      </div>
+
+      <div class="filter-controls-row">
+        <div class="priority-pill-group" role="group" aria-label="Filter by priority">
+          @for (option of priorityOptions; track option.id) {
+            <button
+              type="button"
+              class="filter-pill"
+              [class.active]="selectedPriority() === option.id"
+              [attr.aria-pressed]="selectedPriority() === option.id"
+              (click)="setPriorityFilter(option.id)"
+            >
+              {{ option.label }}
+            </button>
+          }
+        </div>
+
+        <div class="right-filters">
+          <button
+            type="button"
+            class="filter-pill"
+            [class.active]="pinnedOnly()"
+            [attr.aria-pressed]="pinnedOnly()"
+            (click)="togglePinnedOnly()"
+          >
+            Pinned Only ({{ pinnedCount() }})
+          </button>
+
+          <label for="board-search-input" class="sr-only">Search tasks</label>
+          <input
+            id="board-search-input"
+            type="search"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="updateSearchQuery($event)"
+            placeholder="Search title or category..."
+          />
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="board-heading" class="section-block">
+      <div class="board-title-row">
+        <h2 id="board-heading">Deliverable Lanes</h2>
+        <span class="match-summary">
+          Showing {{ filteredTasks().length }} of {{ tasks().length }} deliverables
+        </span>
+      </div>
+
+      @if (filteredTasks().length === 0) {
+        <div class="empty-board-banner" role="status">
+          <h3>No deliverables match your current filters</h3>
+          <p>
+            @if (hasActiveFilters()) {
+              Try clearing your search query, switching priority to All, or disabling Pinned
+              Only.
+            } @else {
+              Your sprint board has no tasks yet. Use the New Deliverable Composer above to add
+              one.
+            }
+          </p>
+          @if (hasActiveFilters()) {
+            <button type="button" class="btn-add" (click)="resetFilters()">
+              Clear All Filters
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="columns-grid">
+          <app-sprint-column
+            heading="Backlog"
+            [tasks]="backlogTasks()"
+            [compact]="compactDensity()"
+            [hasActiveFilters]="hasActiveFilters()"
+            (toggleHighlight)="handleToggleHighlight($event)"
+            (advanceStatus)="handleAdvanceStatus($event)"
+            (removeTask)="handleRemoveTask($event)"
+          />
+          <app-sprint-column
+            heading="In Progress"
+            [tasks]="inProgressTasks()"
+            [compact]="compactDensity()"
+            [hasActiveFilters]="hasActiveFilters()"
+            (toggleHighlight)="handleToggleHighlight($event)"
+            (advanceStatus)="handleAdvanceStatus($event)"
+            (removeTask)="handleRemoveTask($event)"
+          />
+          <app-sprint-column
+            heading="Completed"
+            [tasks]="doneTasks()"
+            [compact]="compactDensity()"
+            [hasActiveFilters]="hasActiveFilters()"
+            (toggleHighlight)="handleToggleHighlight($event)"
+            (advanceStatus)="handleAdvanceStatus($event)"
+            (removeTask)="handleRemoveTask($event)"
+          />
+        </div>
+      }
+    </section>
+  </main>
+
+  <app-footer />
+</div>
