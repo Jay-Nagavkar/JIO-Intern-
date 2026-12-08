@@ -1,0 +1,50 @@
+<section aria-labelledby="composer-heading" class="composer-card">
+  <div class="composer-header">
+    <h3 id="composer-heading">New Deliverable Composer</h3>
+    <span class="composer-hint">Child component emitting typed output() payloads</span>
+  </div>
+
+  <div class="composer-controls">
+    <label for="composer-title" class="sr-only">Deliverable title</label>
+    <input
+      id="composer-title"
+      type="text"
+      [(ngModel)]="draftTitle"
+      (keydown.enter)="submitTask()"
+      placeholder="Enter deliverable title (min 3 characters)..."
+    />
+
+    <label for="composer-category" class="sr-only">Category</label>
+    <select id="composer-category" [(ngModel)]="draftCategory">
+      @for (cat of categories(); track cat) {
+        <option [value]="cat">{{ cat }}</option>
+      }
+    </select>
+
+    <label for="composer-priority" class="sr-only">Priority</label>
+    <select id="composer-priority" [(ngModel)]="draftPriority">
+      <option value="high">High Priority</option>
+      <option value="medium">Medium Priority</option>
+      <option value="low">Low Priority</option>
+    </select>
+
+    <label for="composer-hours" class="sr-only">Estimated hours</label>
+    <input
+      id="composer-hours"
+      type="number"
+      min="1"
+      max="16"
+      [(ngModel)]="draftHours"
+      aria-label="Estimated hours"
+    />
+
+    <button
+      type="button"
+      class="btn-submit"
+      [disabled]="!canSubmit"
+      (click)="submitTask()"
+    >
+      + Add Deliverable
+    </button>
+  </div>
+</section>
