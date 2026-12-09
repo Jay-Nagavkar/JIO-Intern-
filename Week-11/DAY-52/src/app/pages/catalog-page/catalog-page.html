@@ -1,0 +1,116 @@
+<section aria-labelledby="catalog-heading" class="page-stack">
+  <div class="hero-box">
+    <div class="hero-top">
+      <div>
+        <h2 id="catalog-heading">Live GitHub Engineering Directory</h2>
+        <p>
+          Fetched via typed Angular HttpClient services with DTO mapping, loading indicators,
+          and error recovery.
+        </p>
+      </div>
+      <span class="api-pill">GET api.github.com/search/repositories</span>
+    </div>
+
+    <div class="preset-row" role="group" aria-label="Curated repository queries">
+      @for (preset of presets; track preset.query) {
+        <button
+          type="button"
+          class="preset-pill"
+          [class.active]="directory.activeQuery() === preset.query"
+          (click)="selectPreset(preset.query)"
+        >
+          {{ preset.label }}
+        </button>
+      }
+    </div>
+
+    <form class="search-bar" (ngSubmit)="submitQuery()">
+      <label for="gh-query-input" class="sr-only">GitHub search query</label>
+      <input
+        id="gh-query-input"
+        type="search"
+        name="ghQuery"
+        [ngModel]="queryInput()"
+        (ngModelChange)="queryInput.set($event)"
+        placeholder="Enter GitHub search query (e.g. topic:angular stars:>1500)..."
+      />
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="directory.status() === 'loading'"
+      >
+        {{ directory.status() === 'loading' ? 'Fetching...' : 'Fetch Repositories' }}
+      </button>
+    </form>
+  </div>
+
+  @if (directory.status() === 'loading') {
+    <div class="state-banner loading" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <h3>Loading repositories from GitHub API...</h3>
+        <p>Query: <code>{{ directory.activeQuery() }}</code></p>
+      </div>
+    </div>
+  } @else if (directory.status() === 'error') {
+    <div class="state-banner error" role="alert">
+      <h3>Unable to load repositories</h3>
+      <p>{{ directory.errorMessage() }}</p>
+      <button type="button" class="btn-primary" (click)="directory.retryCatalog()">
+        Retry Request
+      </button>
+    </div>
+  } @else if (directory.projects().length === 0) {
+    <div class="state-banner empty" role="status">
+      <h3>No repositories matched "{{ directory.activeQuery() }}"</h3>
+      <p>Try broadening your GitHub search query or select one of the preset topics above.</p>
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="selectPreset('topic:angular stars:>1500')"
+      >
+        Reset to Angular Ecosystem
+      </button>
+    </div>
+  } @else {
+    <div class="repo-grid">
+      @for (repo of directory.projects(); track repo.id) {
+        <article class="repo-card">
+          <div class="repo-card-top">
+            <span class="lang-tag">{{ repo.language }}</span>
+            <span class="stars-tag">&#9733; {{ repo.stars.toLocaleString() }}</span>
+          </div>
+
+          <h3 class="repo-title">
+            <a [routerLink]="['/projects', repo.id]">{{ repo.fullName }}</a>
+          </h3>
+
+          <p class="repo-summary">{{ repo.summary }}</p>
+
+          @if (repo.topics.length > 0) {
+            <ul class="topic-list" aria-label="Repository topics">
+              @for (topic of repo.topics; track topic) {
+                <li class="topic-chip">{{ topic }}</li>
+              }
+            </ul>
+          }
+
+          <div class="card-actions">
+            <a [routerLink]="['/projects', repo.id]" class="btn-secondary">
+              Inspect Route
+            </a>
+            <button
+              type="button"
+              class="btn-primary"
+              [class.saved]="directory.isBookmarked(repo.id)"
+              [attr.aria-pressed]="directory.isBookmarked(repo.id)"
+              (click)="directory.toggleBookmark(repo)"
+            >
+              {{ directory.isBookmarked(repo.id) ? 'Saved' : '+ Watchlist' }}
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
