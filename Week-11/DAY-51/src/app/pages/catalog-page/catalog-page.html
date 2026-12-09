@@ -1,0 +1,47 @@
+<section aria-labelledby="catalog-heading" class="page-stack">
+  <div class="hero-box">
+    <h2 id="catalog-heading">Open-Source Engineering Directory</h2>
+    <p>
+      Select any repository to inspect route-parameterized metrics or pin projects to your
+      persistent watchlist.
+    </p>
+  </div>
+
+  <div class="repo-grid">
+    @for (repo of directory.projects(); track repo.id) {
+      <article class="repo-card">
+        <div class="repo-card-top">
+          <span class="lang-tag">{{ repo.language }}</span>
+          <span class="stars-tag">&#9733; {{ repo.stars.toLocaleString() }}</span>
+        </div>
+
+        <h3 class="repo-title">
+          <a [routerLink]="['/projects', repo.id]">{{ repo.fullName }}</a>
+        </h3>
+
+        <p class="repo-summary">{{ repo.summary }}</p>
+
+        <ul class="topic-list" aria-label="Repository topics">
+          @for (topic of repo.topics; track topic) {
+            <li class="topic-chip">{{ topic }}</li>
+          }
+        </ul>
+
+        <div class="card-actions">
+          <a [routerLink]="['/projects', repo.id]" class="btn-secondary">
+            Inspect Route
+          </a>
+          <button
+            type="button"
+            class="btn-primary"
+            [class.saved]="directory.isBookmarked(repo.id)"
+            [attr.aria-pressed]="directory.isBookmarked(repo.id)"
+            (click)="directory.toggleBookmark(repo.id)"
+          >
+            {{ directory.isBookmarked(repo.id) ? 'Saved' : '+ Watchlist' }}
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>

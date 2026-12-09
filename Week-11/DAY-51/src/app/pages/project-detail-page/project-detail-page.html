@@ -1,0 +1,64 @@
+<section class="detail-stack">
+  <nav aria-label="Breadcrumb" class="breadcrumb-row">
+    <a routerLink="/">&larr; Back to Directory</a>
+    <span class="route-badge">Route Param :id = {{ id() }}</span>
+  </nav>
+
+  @if (project(); as repo) {
+    <article class="detail-card">
+      <div class="detail-header">
+        <div>
+          <span class="owner-eyebrow">{{ repo.owner }}</span>
+          <h2>{{ repo.fullName }}</h2>
+        </div>
+
+        <button
+          type="button"
+          class="btn-bookmark"
+          [class.saved]="directory.isBookmarked(repo.id)"
+          (click)="directory.toggleBookmark(repo.id)"
+        >
+          {{ directory.isBookmarked(repo.id) ? 'Saved in Watchlist' : '+ Add to Watchlist' }}
+        </button>
+      </div>
+
+      <p class="detail-summary">{{ repo.summary }}</p>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <span>Stars</span>
+          <strong>{{ repo.stars.toLocaleString() }}</strong>
+        </div>
+        <div class="metric-box">
+          <span>Open Issues</span>
+          <strong>{{ repo.openIssues.toLocaleString() }}</strong>
+        </div>
+        <div class="metric-box">
+          <span>Language</span>
+          <strong>{{ repo.language }}</strong>
+        </div>
+        <div class="metric-box">
+          <span>License</span>
+          <strong>{{ repo.license }}</strong>
+        </div>
+      </div>
+
+      <div class="detail-footer-links">
+        <a [href]="repo.homepage" target="_blank" rel="noopener noreferrer" class="btn-outline">
+          Official Docs &nearr;
+        </a>
+        <a routerLink="/watchlist" class="btn-outline">
+          View Watchlist
+        </a>
+      </div>
+    </article>
+  } @else {
+    <div class="missing-card" role="alert">
+      <h2>Repository "{{ id() }}" Not Found</h2>
+      <p>No repository matched the route parameter in the current directory.</p>
+      <button type="button" class="btn-bookmark" (click)="goBackToDirectory()">
+        Return to Directory
+      </button>
+    </div>
+  }
+</section>
