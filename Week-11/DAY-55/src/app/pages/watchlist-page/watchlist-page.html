@@ -1,0 +1,41 @@
+<section aria-labelledby="watchlist-heading" class="watchlist-stack">
+  <div class="section-top">
+    <div>
+      <h2 id="watchlist-heading">Saved Engineering Watchlist</h2>
+      <p>Pinned repositories persisted in RepoDirectory across route transitions.</p>
+    </div>
+    <a routerLink="/" class="btn-primary">+ Browse Directory</a>
+  </div>
+
+  @if (directory.bookmarkedProjects().length === 0) {
+    <div class="empty-box">
+      <h3>Your watchlist is empty</h3>
+      <p>Save repositories from the directory to compare them here.</p>
+      <a routerLink="/" class="btn-primary">Explore Repositories</a>
+    </div>
+  } @else {
+    <div class="saved-list">
+      @for (repo of directory.bookmarkedProjects(); track repo.id) {
+        <article class="saved-row">
+          <div>
+            <h3>
+              <a [routerLink]="['/projects', repo.id]">{{ repo.fullName }}</a>
+            </h3>
+            <p>{{ repo.summary }}</p>
+          </div>
+
+          <div class="row-actions">
+            <a [routerLink]="['/projects', repo.id]" class="btn-secondary">Details</a>
+            <button
+              type="button"
+              class="btn-danger"
+              (click)="directory.toggleBookmark(repo)"
+            >
+              Remove
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
