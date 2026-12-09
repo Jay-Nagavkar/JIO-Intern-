@@ -1,0 +1,87 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" routerLink="/dashboard">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>TrackIt</span>
+    </a>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="icon-btn theme-btn"
+        (click)="themeService.toggle()"
+        [attr.aria-label]="
+          themeService.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+        "
+        [attr.aria-pressed]="themeService.theme() === 'dark'"
+      >
+        {{ themeService.theme() === 'dark' ? '☀ Light' : '☾ Dark' }}
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        {{ mobileMenuOpen() ? '✕ Close' : '☰ Menu' }}
+      </button>
+    </div>
+
+    <nav
+      id="primary-nav"
+      class="primary-nav"
+      [class.primary-nav--open]="mobileMenuOpen()"
+      aria-label="Primary"
+    >
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        Dashboard
+      </a>
+      <a
+        routerLink="/issues"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        Issues
+      </a>
+      <a
+        routerLink="/board"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        Board
+      </a>
+      <a
+        routerLink="/issues/new"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-cta"
+      >
+        + New Issue
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="container main-content" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>TrackIt &middot; Issue Tracker Capstone</span>
+    <span>Angular Standalone + Signals</span>
+  </div>
+</footer>
